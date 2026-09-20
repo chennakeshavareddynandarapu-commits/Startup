@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HALPER — Global Innovation Support</title>
+  <meta name="description" content="HALPER provides complete global innovation support for hackers, tech founders, and researchers including Transport, Accommodation, Hardware Kits, Mentorship, and Global Hackathons grants.">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo">
+        <img src="assets/logo.jpg" alt="HALPER Logo">
+        <div class="brand-text-wrapper">
+          <span class="brand-title">HALPER</span>
+          <span class="brand-subtitle">GLOBAL INNOVATION SUPPORT</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="#pillars" class="nav-link"><i class="fa-solid fa-layer-group"></i> Pillars</a></li>
+        <li><a href="#hardware-tab" class="nav-link" onclick="switchModule('hardware')"><i class="fa-solid fa-microchip"></i> Hardware Kit</a></li>
+        <li><a href="#mentorship-tab" class="nav-link" onclick="switchModule('mentorship')"><i class="fa-solid fa-user-tie"></i> Mentorship</a></li>
+        <li><a href="#hackathons-tab" class="nav-link" onclick="switchModule('hackathons')"><i class="fa-solid fa-globe"></i> Hackathons</a></li>
+        <li><a href="#dashboard" class="nav-link"><i class="fa-solid fa-id-card"></i> Passport</a></li>
+      </ul>
+
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <button class="btn btn-secondary btn-sm" onclick="toggleCartModal()">
+          <i class="fa-solid fa-cart-shopping"></i> Kit Cart <span id="cart-count-badge" class="badge" style="padding: 2px 8px; font-size: 0.7rem; margin-left: 4px;">0</span>
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="openGrantModal()">
+          <i class="fa-solid fa-rocket"></i> Apply for Grant
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="badge">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Fueling Tech Innovators Worldwide
+          </div>
+          <h1>Empowering Builders with <span class="gradient-text">Global Innovation Support</span></h1>
+          <p class="hero-description">
+            HALPER bridges the gap for hackathon participants, hardware hackers, and startup founders by providing total logistical, hardware, housing, transit, and mentorship backing.
+          </p>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary" onclick="scrollToPillars()">
+              <i class="fa-solid fa-compass"></i> Explore Support Pillars
+            </button>
+            <button class="btn btn-secondary" onclick="switchModule('hardware'); scrollToPillars();">
+              <i class="fa-solid fa-box-open"></i> Request Hardware Kit
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/hero.jpg" alt="HALPER Global Innovation Hub">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Pillars Section (Matching the 5 Icons in the logo image) -->
+  <section id="pillars" class="pillars-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge"><i class="fa-solid fa-cubes"></i> 5 Core Support Pillars</div>
+        <h2>Everything You Need to Innovate & Win</h2>
+        <p>Select any pillar below to access live support services, book equipment, or apply for travel & stay passes.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <!-- 1. Transport -->
+        <div class="pillar-card active" onclick="switchModule('transport')" id="pillar-card-transport">
+          <div class="pillar-icon-wrapper" style="color: var(--cyan);">
+            <i class="fa-solid fa-plane-car"></i>
+          </div>
+          <div class="pillar-title">Transport</div>
+          <div class="pillar-desc">Flight stipends, event cabs, & train passes.</div>
+        </div>
+
+        <!-- 2. Accommodation -->
+        <div class="pillar-card" onclick="switchModule('accommodation')" id="pillar-card-accommodation">
+          <div class="pillar-icon-wrapper" style="color: var(--magenta);">
+            <i class="fa-solid fa-hotel"></i>
+          </div>
+          <div class="pillar-title">Accommodation</div>
+          <div class="pillar-desc">Hacker houses, hotels & tech stay vouchers.</div>
+        </div>
+
+        <!-- 3. Hardware Kit -->
+        <div class="pillar-card" onclick="switchModule('hardware')" id="pillar-card-hardware">
+          <div class="pillar-icon-wrapper" style="color: var(--amber);">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <div class="pillar-title">Hardware Kit</div>
+          <div class="pillar-desc">Dev boards, sensors & soldering stations.</div>
+        </div>
+
+        <!-- 4. Mentorship -->
+        <div class="pillar-card" onclick="switchModule('mentorship')" id="pillar-card-mentorship">
+          <div class="pillar-icon-wrapper" style="color: var(--emerald);">
+            <i class="fa-solid fa-user-group"></i>
+          </div>
+          <div class="pillar-title">Mentorship</div>
+          <div class="pillar-desc">1-on-1 sessions with tech leaders & advisors.</div>
+        </div>
+
+        <!-- 5. Global Hackathons -->
+        <div class="pillar-card" onclick="switchModule('hackathons')" id="pillar-card-hackathons">
+          <div class="pillar-icon-wrapper" style="color: var(--pink);">
+            <i class="fa-solid fa-globe"></i>
+          </div>
+          <div class="pillar-title">Global Hackathons</div>
+          <div class="pillar-desc">Worldwide hackathons, teams & travel grants.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Workspace / Pillar Detail Modules -->
+  <section class="workspace-section">
+    <div class="container">
+      <div class="workspace-card">
+
+        <!-- Module 1: Transport Support -->
+        <div id="module-transport" class="module-tab-content active">
+          <div class="module-header">
+            <div class="module-title-box">
+              <div class="module-title-icon" style="color: var(--cyan);"><i class="fa-solid fa-plane-up"></i></div>
+              <div>
+                <h3>Transport & Travel Grants</h3>
+                <p>Request travel stipends, airport shuttles, and inter-city passes for hackathons and innovation summits.</p>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openGrantModal('Transport Grant')"><i class="fa-solid fa-ticket"></i> Apply for Flight Grant</button>
+          </div>
+
+          <div class="search-form-grid">
+            <div class="form-group">
+              <label><i class="fa-solid fa-location-dot"></i> Origin City</label>
+              <input type="text" id="trans-origin" class="form-control" placeholder="e.g. San Francisco (SFO)">
+            </div>
+            <div class="form-group">
+              <label><i class="fa-solid fa-plane-arrival"></i> Hackathon / Event City</label>
+              <input type="text" id="trans-dest" class="form-control" placeholder="e.g. Zurich / Tokyo / London">
+            </div>
+            <div class="form-group">
+              <label><i class="fa-solid fa-calendar"></i> Travel Date</label>
+              <input type="date" id="trans-date" class="form-control" value="2026-10-15">
+            </div>
+            <div class="form-group" style="justify-content: flex-end;">
+              <button class="btn btn-secondary" onclick="estimateTransportGrant()"><i class="fa-solid fa-calculator"></i> Calculate Stipend</button>
+            </div>
+          </div>
+
+          <div id="transport-results" class="glass-card" style="display: none; background: rgba(56, 189, 248, 0.05); border-color: var(--cyan);">
+            <!-- Dynamic calculation output will be rendered here -->
+          </div>
+
+          <h4 style="margin: 30px 0 16px;">Active Travel Partner Pass Programs</h4>
+          <div class="hardware-grid">
+            <div class="hw-item-card">
+              <span class="hw-badge"><i class="fa-solid fa-check"></i> Instant Approval</span>
+              <h4 class="hw-title">Global Airline Hackathon Pass</h4>
+              <ul class="hw-specs">
+                <li>Covering up to $800 in airfare</li>
+                <li>Free extra luggage for hardware gear</li>
+                <li>Priority lounge pass included</li>
+              </ul>
+              <button class="btn btn-secondary btn-sm" onclick="requestTravelPass('Airline Pass')">Claim Airfare Pass</button>
+            </div>
+
+            <div class="hw-item-card">
+              <span class="hw-badge" style="background: rgba(168, 85, 247, 0.15); color: var(--purple);"><i class="fa-solid fa-car"></i> Local Transit</span>
+              <h4 class="hw-title">City Shuttle & Cab Vouchers</h4>
+              <ul class="hw-specs">
+                <li>Unlimited 72-hour metro pass</li>
+                <li>Airport to venue rides included</li>
+                <li>Group team vans available</li>
+              </ul>
+              <button class="btn btn-secondary btn-sm" onclick="requestTravelPass('Transit Vouchers')">Request Shuttle Pass</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 2: Accommodation -->
+        <div id="module-accommodation" class="module-tab-content">
+          <div class="module-header">
+            <div class="module-title-box">
+              <div class="module-title-icon" style="color: var(--magenta);"><i class="fa-solid fa-hotel"></i></div>
+              <div>
+                <h3>Tech Accommodation & Hacker Houses</h3>
+                <p>Book high-speed fiber equipped rooms, tech stays, and verified hacker housing near major venue locations.</p>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openGrantModal('Housing Pass')"><i class="fa-solid fa-key"></i> Request Housing Pass</button>
+          </div>
+
+          <div class="hardware-grid">
+            <div class="hw-item-card">
+              <div style="height: 140px; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 14px;">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" alt="Hacker House" style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <span class="hw-badge"><i class="fa-solid fa-wifi"></i> 1Gbps Fiber Optic</span>
+              <h4 class="hw-title">HALPER San Francisco Hacker House</h4>
+              <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px;">SoMa District • 5 mins from Moscone Center</p>
+              <button class="btn btn-primary btn-sm" onclick="bookAccommodation('SF Hacker House')">Reserve Dorm Bed ($0 for Hackers)</button>
+            </div>
+
+            <div class="hw-item-card">
+              <div style="height: 140px; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 14px;">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Tech Hotel" style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <span class="hw-badge" style="background: rgba(56, 189, 248, 0.15); color: var(--cyan);"><i class="fa-solid fa-hotel"></i> 4-Star Partner Hotel</span>
+              <h4 class="hw-title">London Cyber Hub Residence</h4>
+              <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px;">Shoreditch Tech City • Keyless Entry</p>
+              <button class="btn btn-primary btn-sm" onclick="bookAccommodation('London Residence')">Request Partner Voucher</button>
+            </div>
+
+            <div class="hw-item-card">
+              <div style="height: 140px; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 14px;">
+                <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80" alt="Co-living Pod" style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <span class="hw-badge" style="background: rgba(244, 63, 94, 0.15); color: var(--pink);"><i class="fa-solid fa-bolt"></i> 24/7 Desk Included</span>
+              <h4 class="hw-title">Tokyo Innovation Co-Living Pods</h4>
+              <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px;">Shibuya Tech Quarter • Hardware Lab On-site</p>
+              <button class="btn btn-primary btn-sm" onclick="bookAccommodation('Tokyo Pods')">Reserve Pod Stay</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 3: Hardware Kit Store -->
+        <div id="module-hardware" class="module-tab-content">
+          <div class="module-header">
+            <div class="module-title-box">
+              <div class="module-title-icon" style="color: var(--amber);"><i class="fa-solid fa-microchip"></i></div>
+              <div>
+                <h3>Hardware Kit Inventory & Dispatch</h3>
+                <p>Borrow or request free hardware kits delivered directly to your home or hackathon booth.</p>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="toggleCartModal()"><i class="fa-solid fa-cart-flatbed"></i> View Selected Kits</button>
+          </div>
+
+          <div class="hardware-grid">
+            <div class="hw-item-card">
+              <span class="hw-badge"><i class="fa-solid fa-box"></i> Stock: 42 Available</span>
+              <h4 class="hw-title">NVIDIA Jetson Orin Nano AI Kit</h4>
+              <ul class="hw-specs">
+                <li>40 TOPS AI Performance</li>
+                <li>Camera module included</li>
+                <li>Pre-loaded PyTorch & CUDA</li>
+              </ul>
+              <button class="btn btn-primary btn-sm" onclick="addToCart('NVIDIA Jetson Orin Nano Kit')"><i class="fa-solid fa-plus"></i> Add to Request</button>
+            </div>
+
+            <div class="hw-item-card">
+              <span class="hw-badge"><i class="fa-solid fa-box"></i> Stock: 65 Available</span>
+              <h4 class="hw-title">Raspberry Pi 5 Ultimate Bundle</h4>
+              <ul class="hw-specs">
+                <li>8GB RAM + NVMe Base Board</li>
+                <li>Active Cooler + 27W PSU</li>
+                <li>Sensor Pack & Touchscreen</li>
+              </ul>
+              <button class="btn btn-primary btn-sm" onclick="addToCart('Raspberry Pi 5 Bundle')"><i class="fa-solid fa-plus"></i> Add to Request</button>
+            </div>
+
+            <div class="hw-item-card">
+              <span class="hw-badge"><i class="fa-solid fa-box"></i> Stock: 30 Available</span>
+              <h4 class="hw-title">Espressif ESP32-S3 IoT Master Box</h4>
+              <ul class="hw-specs">
+                <li>Dual-core Wi-Fi + BLE 5</li>
+                <li>OLED displays, Relays, LoRa modules</li>
+                <li>Rechargeable LiPo battery pack</li>
+              </ul>
+              <button class="btn btn-primary btn-sm" onclick="addToCart('ESP32-S3 IoT Box')"><i class="fa-solid fa-plus"></i> Add to Request</button>
+            </div>
+
+            <div class="hw-item-card">
+              <span class="hw-badge" style="background: rgba(168, 85, 247, 0.15); color: var(--purple);"><i class="fa-solid fa-vr-cardboard"></i> AR/VR Pro</span>
+              <h4 class="hw-title">Meta Quest 3 Spatial Dev Kit</h4>
+              <ul class="hw-specs">
+                <li>Full-color Passthrough AR</li>
+                <li>Hand tracking sensors</li>
+                <li>Unity / Unreal SDK ready</li>
+              </ul>
+              <button class="btn btn-primary btn-sm" onclick="addToCart('Meta Quest 3 Dev Kit')"><i class="fa-solid fa-plus"></i> Add to Request</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 4: Mentorship -->
+        <div id="module-mentorship" class="module-tab-content">
+          <div class="module-header">
+            <div class="module-title-box">
+              <div class="module-title-icon" style="color: var(--emerald);"><i class="fa-solid fa-user-tie"></i></div>
+              <div>
+                <h3>Global Mentorship Network</h3>
+                <p>Book 1-on-1 advice on architecture, AI models, pitch decks, hardware prototyping, and seed funding.</p>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="openMentorFilter()"><i class="fa-solid fa-filter"></i> Filter by Expertise</button>
+          </div>
+
+          <div class="mentor-grid">
+            <div class="mentor-card">
+              <div class="mentor-avatar">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Elena Rostova">
+              </div>
+              <h4 class="mentor-name">Dr. Elena Rostova</h4>
+              <p class="mentor-role">Principal AI Researcher @ Stanford AI Lab</p>
+              <div class="mentor-tags">
+                <span class="tag">LLMs & Agents</span>
+                <span class="tag">Computer Vision</span>
+                <span class="tag">PyTorch</span>
+              </div>
+              <button class="btn btn-primary btn-sm" style="width: 100%;" onclick="bookMentor('Dr. Elena Rostova')"><i class="fa-solid fa-calendar-check"></i> Book 1-on-1 Session</button>
+            </div>
+
+            <div class="mentor-card">
+              <div class="mentor-avatar">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Marcus Chen">
+              </div>
+              <h4 class="mentor-name">Marcus Chen</h4>
+              <p class="mentor-role">Venture Partner & Startup Pitch Coach</p>
+              <div class="mentor-tags">
+                <span class="tag">Pitch Deck</span>
+                <span class="tag">YC Prep</span>
+                <span class="tag">Seed Funding</span>
+              </div>
+              <button class="btn btn-primary btn-sm" style="width: 100%;" onclick="bookMentor('Marcus Chen')"><i class="fa-solid fa-calendar-check"></i> Book 1-on-1 Session</button>
+            </div>
+
+            <div class="mentor-card">
+              <div class="mentor-avatar">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Sarah Jenkins">
+              </div>
+              <h4 class="mentor-name">Sarah Jenkins</h4>
+              <p class="mentor-role">Hardware Lead @ Robotics Guild</p>
+              <div class="mentor-tags">
+                <span class="tag">PCB Design</span>
+                <span class="tag">Embedded C++</span>
+                <span class="tag">Robotics</span>
+              </div>
+              <button class="btn btn-primary btn-sm" style="width: 100%;" onclick="bookMentor('Sarah Jenkins')"><i class="fa-solid fa-calendar-check"></i> Book 1-on-1 Session</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 5: Global Hackathons -->
+        <div id="module-hackathons" class="module-tab-content">
+          <div class="module-header">
+            <div class="module-title-box">
+              <div class="module-title-icon" style="color: var(--pink);"><i class="fa-solid fa-trophy"></i></div>
+              <div>
+                <h3>Global Hackathon Directory & Travel Grants</h3>
+                <p>Discover premier global hackathons, form cross-border teams, and secure all-inclusive travel backing.</p>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openGrantModal('Hackathon Sponsorship')"><i class="fa-solid fa-globe"></i> Apply for Sponsorship</button>
+          </div>
+
+          <div class="hackathon-grid">
+            <div class="hackathon-card">
+              <div>
+                <div class="hack-header">
+                  <div>
+                    <h4 class="hack-title">Global AI & Robotics World Cup 2026</h4>
+                    <div class="hack-location"><i class="fa-solid fa-location-pin"></i> ETH Zurich, Switzerland</div>
+                  </div>
+                  <span class="badge" style="background: rgba(244, 63, 94, 0.15); color: var(--pink);">$150,000 Prizes</span>
+                </div>
+                <p style="font-size: 0.9rem; color: #cbd5e1;">48-hour hardware and autonomous AI hackathon with HALPER travel grants provided.</p>
+                <div class="hack-meta">
+                  <span><i class="fa-regular fa-clock"></i> Oct 24-26, 2026</span>
+                  <span><i class="fa-solid fa-users"></i> 500 Hackers</span>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="applyHackathon('Global AI World Cup Zurich')">Apply with HALPER Pass</button>
+            </div>
+
+            <div class="hackathon-card">
+              <div>
+                <div class="hack-header">
+                  <div>
+                    <h4 class="hack-title">ETH Global Hack Tokyo 2026</h4>
+                    <div class="hack-location"><i class="fa-solid fa-location-pin"></i> Tokyo, Japan (Hybrid)</div>
+                  </div>
+                  <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: var(--cyan);">$100,000 Prizes</span>
+                </div>
+                <p style="font-size: 0.9rem; color: #cbd5e1;">Build Web3, cryptography, and zero-knowledge privacy prototypes with global mentors.</p>
+                <div class="hack-meta">
+                  <span><i class="fa-regular fa-clock"></i> Nov 12-14, 2026</span>
+                  <span><i class="fa-solid fa-users"></i> 800 Hackers</span>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="applyHackathon('ETH Global Tokyo')">Apply with HALPER Pass</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Builder Passport / Dashboard Section -->
+  <section id="dashboard" style="padding: 40px 0 80px;">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge"><i class="fa-solid fa-id-card"></i> Innovation Passport</div>
+        <h2>Your Active HALPER Support Status</h2>
+        <p>Monitor your active hardware requests, booked mentor sessions, and grant approvals in real-time.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number gradient-text" id="stat-grants">2</div>
+          <div class="stat-label">Active Support Passes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number gradient-text" id="stat-kits">1</div>
+          <div class="stat-label">Hardware Kits Reserved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number gradient-text" id="stat-mentors">1</div>
+          <div class="stat-label">Mentorship Sessions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number gradient-text" id="stat-hackathons">3</div>
+          <div class="stat-label">Hackathons Backed</div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <h3 style="margin-bottom: 20px;"><i class="fa-solid fa-list-check" style="color: var(--cyan);"></i> Support Log & Status Tracker</h3>
+        <div id="passport-items-list" style="display: flex; flex-direction: column; gap: 12px;">
+          <!-- Rendered dynamically from app.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grant Application Modal -->
+  <div id="grant-modal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeGrantModal()">&times;</button>
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+        <img src="assets/logo.jpg" alt="Logo" style="height: 36px; border-radius: 6px;">
+        <h3 id="modal-grant-title" class="gradient-text">Apply for HALPER Support Grant</h3>
+      </div>
+
+      <form id="grant-form" onsubmit="handleGrantSubmit(event)">
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label>Full Name</label>
+          <input type="text" required class="form-control" placeholder="e.g. Alex Morgan">
+        </div>
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label>Email Address</label>
+          <input type="email" required class="form-control" placeholder="alex@innovator.io">
+        </div>
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label>Project / Hackathon Title</label>
+          <input type="text" required class="form-control" placeholder="e.g. Autonomous AI Drone / Zurich Hackathon">
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label>Support Needed (Transport, Housing, Hardware, Grant)</label>
+          <textarea required class="form-control" rows="3" placeholder="Briefly describe what support you need..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fa-solid fa-paper-plane"></i> Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hardware Cart Modal -->
+  <div id="cart-modal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="toggleCartModal()">&times;</button>
+      <h3 style="margin-bottom: 16px;"><i class="fa-solid fa-box-open" style="color: var(--amber);"></i> Hardware Kit Request Dispatch</h3>
+      <div id="cart-items-container" style="margin-bottom: 20px; max-height: 240px; overflow-y: auto;">
+        <!-- Cart items list -->
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" onclick="checkoutHardwareCart()"><i class="fa-solid fa-truck-fast"></i> Confirm Free Dispatch</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 16px;">
+            <img src="assets/logo.jpg" alt="HALPER Logo">
+            <span class="brand-title">HALPER</span>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.9rem; max-width: 320px;">
+            Global Innovation Support initiative empowering hackers, founders, and researchers across the globe.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Support Pillars</h4>
+          <ul>
+            <li><a href="#pillars" onclick="switchModule('transport')">Transport Grants</a></li>
+            <li><a href="#pillars" onclick="switchModule('accommodation')">Hacker Accommodation</a></li>
+            <li><a href="#pillars" onclick="switchModule('hardware')">Hardware Kits</a></li>
+            <li><a href="#pillars" onclick="switchModule('mentorship')">Mentorship Network</a></li>
+            <li><a href="#pillars" onclick="switchModule('hackathons')">Global Hackathons</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="#">Discord Server</a></li>
+            <li><a href="#">GitHub Organization</a></li>
+            <li><a href="#">Hackathon Calendar</a></li>
+            <li><a href="#">Innovator Stories</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#"><i class="fa-brands fa-twitter"></i> @HALPERSupport</a></li>
+            <li><a href="#"><i class="fa-brands fa-linkedin"></i> HALPER Global</a></li>
+            <li><a href="#"><i class="fa-solid fa-envelope"></i> support@halper.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 HALPER Global Innovation Support. All rights reserved. Designed for builders worldwide.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Javascript -->
+  <script src="app.js"></script>
+</body>
+</html>
