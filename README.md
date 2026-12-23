@@ -18,8 +18,8 @@ Additional features:
 
 ## Tech Stack
 
-- **Frontend**: HTML5, CSS3, Vanilla JavaScript, Font Awesome 6
-- **Backend**: Node.js, Express (`express`, `cors`)
+- **Frontend**: HTML5,CSS3,Vanilla JavaScript,Font Awesome 6
+- **Backend**: Node.js,Express (`express`, `cors`)
 
 ## Getting Started
 
